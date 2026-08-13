@@ -1,0 +1,14 @@
+{
+  "name": "sistem-arsip-instansi",
+  "version": "1.0.0",
+  "description": "Sistem penyimpanan arsip digital untuk instansi dengan login, RBAC, dan audit log",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}

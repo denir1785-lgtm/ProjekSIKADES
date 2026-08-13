@@ -1,0 +1,162 @@
+<svg width="900" height="1450" viewBox="0 0 900 1450" xmlns="http://www.w3.org/2000/svg" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="900" height="1450" fill="#ffffff"/>
+
+  <text x="450" y="24" text-anchor="middle" font-size="16" font-weight="bold" fill="#111">Use Case Diagram — Sistem Arsip Instansi</text>
+
+  <!-- System boundary -->
+  <rect x="250" y="40" width="500" height="1310" fill="#ffffff" stroke="#222" stroke-width="1.5"/>
+  <text x="500" y="65" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Sistem Arsip Instansi</text>
+
+  <!-- ===================== USE CASES ===================== -->
+  <!-- Block 1: Viewer -->
+  <g fill="#ffffff" stroke="#222" stroke-width="1.2">
+    <ellipse cx="500" cy="125" rx="150" ry="32"/>
+    <ellipse cx="500" cy="215" rx="150" ry="32"/>
+    <ellipse cx="500" cy="305" rx="150" ry="32"/>
+    <ellipse cx="500" cy="395" rx="150" ry="32"/>
+    <ellipse cx="500" cy="485" rx="150" ry="32"/>
+    <ellipse cx="500" cy="575" rx="150" ry="32"/>
+    <ellipse cx="500" cy="665" rx="150" ry="32"/>
+  </g>
+  <g font-size="13" fill="#111" text-anchor="middle">
+    <text x="500" y="121">Login</text>
+    <text x="500" y="211">Verifikasi 2FA</text>
+    <text x="500" y="301">Kelola Keamanan Akun (2FA)</text>
+    <text x="500" y="391">Lihat Dashboard</text>
+    <text x="500" y="481">Cari &amp; Filter Arsip</text>
+    <text x="500" y="571">Unduh Arsip</text>
+    <text x="500" y="661">Logout</text>
+  </g>
+
+  <!-- Block 2: Staff -->
+  <g fill="#ffffff" stroke="#222" stroke-width="1.2">
+    <ellipse cx="500" cy="755" rx="150" ry="32"/>
+    <ellipse cx="500" cy="845" rx="150" ry="32"/>
+    <ellipse cx="500" cy="935" rx="150" ry="32"/>
+  </g>
+  <g font-size="13" fill="#111" text-anchor="middle">
+    <text x="500" y="751">Unggah Arsip</text>
+    <text x="500" y="841">Ubah Status Arsip</text>
+    <text x="500" y="931">Kelola Kategori</text>
+  </g>
+
+  <!-- Block 3: Admin Cabang -->
+  <g fill="#ffffff" stroke="#222" stroke-width="1.2">
+    <ellipse cx="500" cy="1025" rx="150" ry="32"/>
+    <ellipse cx="500" cy="1115" rx="150" ry="32"/>
+    <ellipse cx="500" cy="1205" rx="150" ry="32"/>
+  </g>
+  <g font-size="13" fill="#111" text-anchor="middle">
+    <text x="500" y="1021">Hapus Arsip &amp; Kategori</text>
+    <text x="500" y="1111">Kelola Pengguna</text>
+    <text x="500" y="1201">Lihat Log Aktivitas</text>
+  </g>
+
+  <!-- Block 4: Super Admin -->
+  <g fill="#ffffff" stroke="#222" stroke-width="1.2">
+    <ellipse cx="500" cy="1295" rx="150" ry="32"/>
+  </g>
+  <g font-size="13" fill="#111" text-anchor="middle">
+    <text x="500" y="1291">Kelola Cabang</text>
+  </g>
+
+  <!-- <<include>> relationship: Login -> Verifikasi 2FA -->
+  <defs>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#222" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <line x1="500" y1="157" x2="500" y2="181" stroke="#222" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#openArrow)"/>
+  <text x="515" y="173" font-size="11" fill="#333" font-style="italic">«include»</text>
+
+  <!-- ===================== ACTORS ===================== -->
+  <!-- helper positions: Viewer=395, Staff=845, AdminCabang=1115, SuperAdmin=1295 -->
+
+  <!-- Viewer -->
+  <g stroke="#222" stroke-width="1.5" fill="none">
+    <circle cx="80" cy="350" r="12"/>
+    <line x1="80" y1="362" x2="80" y2="400"/>
+    <line x1="62" y1="377" x2="98" y2="377"/>
+    <line x1="80" y1="400" x2="65" y2="430"/>
+    <line x1="80" y1="400" x2="95" y2="430"/>
+  </g>
+  <text x="80" y="450" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Viewer</text>
+
+  <!-- Staff -->
+  <g stroke="#222" stroke-width="1.5" fill="none">
+    <circle cx="80" cy="800" r="12"/>
+    <line x1="80" y1="812" x2="80" y2="850"/>
+    <line x1="62" y1="827" x2="98" y2="827"/>
+    <line x1="80" y1="850" x2="65" y2="880"/>
+    <line x1="80" y1="850" x2="95" y2="880"/>
+  </g>
+  <text x="80" y="900" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Staff</text>
+
+  <!-- Admin Cabang -->
+  <g stroke="#222" stroke-width="1.5" fill="none">
+    <circle cx="80" cy="1070" r="12"/>
+    <line x1="80" y1="1082" x2="80" y2="1120"/>
+    <line x1="62" y1="1097" x2="98" y2="1097"/>
+    <line x1="80" y1="1120" x2="65" y2="1150"/>
+    <line x1="80" y1="1120" x2="95" y2="1150"/>
+  </g>
+  <text x="80" y="1170" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Admin Cabang</text>
+
+  <!-- Super Admin -->
+  <g stroke="#222" stroke-width="1.5" fill="none">
+    <circle cx="80" cy="1265" r="12"/>
+    <line x1="80" y1="1277" x2="80" y2="1315"/>
+    <line x1="62" y1="1292" x2="98" y2="1292"/>
+    <line x1="80" y1="1315" x2="65" y2="1345"/>
+    <line x1="80" y1="1315" x2="95" y2="1345"/>
+  </g>
+  <text x="80" y="1365" text-anchor="middle" font-size="13" font-weight="bold" fill="#111">Super Admin</text>
+
+  <!-- ===================== GENERALIZATION (hollow triangle, child -> parent) ===================== -->
+  <g stroke="#222" stroke-width="1.2">
+    <line x1="80" y1="770" x2="80" y2="483"/>
+    <line x1="80" y1="1040" x2="80" y2="933"/>
+    <line x1="80" y1="1233" x2="80" y2="1203"/>
+  </g>
+  <polygon points="80,465 70,483 90,483" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+  <polygon points="80,915 70,933 90,933" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+  <polygon points="80,1185 70,1203 90,1203" fill="#ffffff" stroke="#222" stroke-width="1.2"/>
+
+  <!-- ===================== ASSOCIATIONS: Viewer ===================== -->
+  <g stroke="#555" stroke-width="1">
+    <line x1="98" y1="380" x2="350" y2="125"/>
+    <line x1="98" y1="385" x2="350" y2="215"/>
+    <line x1="98" y1="390" x2="350" y2="305"/>
+    <line x1="98" y1="395" x2="350" y2="395"/>
+    <line x1="98" y1="400" x2="350" y2="485"/>
+    <line x1="98" y1="405" x2="350" y2="575"/>
+    <line x1="98" y1="410" x2="350" y2="665"/>
+  </g>
+
+  <!-- ===================== ASSOCIATIONS: Staff ===================== -->
+  <g stroke="#555" stroke-width="1">
+    <line x1="98" y1="835" x2="350" y2="755"/>
+    <line x1="98" y1="845" x2="350" y2="845"/>
+    <line x1="98" y1="855" x2="350" y2="935"/>
+  </g>
+
+  <!-- ===================== ASSOCIATIONS: Admin Cabang ===================== -->
+  <g stroke="#555" stroke-width="1">
+    <line x1="98" y1="1105" x2="350" y2="1025"/>
+    <line x1="98" y1="1115" x2="350" y2="1115"/>
+    <line x1="98" y1="1125" x2="350" y2="1205"/>
+  </g>
+
+  <!-- ===================== ASSOCIATIONS: Super Admin ===================== -->
+  <g stroke="#555" stroke-width="1">
+    <line x1="98" y1="1265" x2="350" y2="1295"/>
+  </g>
+
+  <!-- ===================== LEGEND ===================== -->
+  <g font-size="11" fill="#333">
+    <line x1="60" y1="1420" x2="90" y2="1420" stroke="#555" stroke-width="1"/>
+    <text x="96" y="1424">Asosiasi</text>
+    <polygon points="200,1413 190,1427 210,1427" fill="#ffffff" stroke="#222" stroke-width="1"/>
+    <text x="216" y="1424">Generalisasi (pewarisan hak akses)</text>
+  </g>
+</svg>

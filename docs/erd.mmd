@@ -1,0 +1,66 @@
+erDiagram
+    BRANCHES ||--o{ USERS : "memiliki"
+    BRANCHES ||--o{ CATEGORIES : "memiliki (opsional)"
+    BRANCHES ||--o{ ARCHIVES : "memiliki (opsional)"
+    CATEGORIES ||--o{ ARCHIVES : "mengklasifikasikan"
+    CATEGORIES ||--o{ CATEGORIES : "menjadi induk dari"
+    USERS ||--o{ ARCHIVES : "mengunggah"
+    USERS ||--o{ AUDIT_LOG : "melakukan aktivitas"
+
+    BRANCHES {
+        int id PK
+        string name
+        string code
+    }
+
+    USERS {
+        int id PK
+        string username UK
+        string password_hash
+        string full_name
+        string role "viewer|staff|admin_cabang|super_admin"
+        int branch_id FK
+        boolean active
+        int session_version
+        boolean totp_enabled
+        string totp_secret
+        datetime created_at
+    }
+
+    CATEGORIES {
+        int id PK
+        string name
+        int parent_id FK "self-reference"
+        int branch_id FK "null = kategori global"
+        string description
+    }
+
+    ARCHIVES {
+        int id PK
+        string title
+        string number
+        int category_id FK
+        int branch_id FK
+        date date
+        string status "aktif|inaktif|musnah"
+        string description
+        string file_name
+        string file_stored_name UK
+        int file_size
+        string mime_type
+        int uploaded_by FK
+        datetime created_at
+        datetime updated_at
+    }
+
+    AUDIT_LOG {
+        int id PK
+        int user_id FK
+        string username "disalin saat kejadian"
+        string action "LOGIN_SUCCESS|CREATE|UPDATE|DELETE|DOWNLOAD|dll"
+        string entity "user|category|archive|branch"
+        int entity_id
+        string detail
+        string ip
+        datetime timestamp
+    }
